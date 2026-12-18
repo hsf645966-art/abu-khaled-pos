@@ -3,194 +3,349 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#142d27">
 <title>متجر أبو خالد</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f1f4f2;color:#182820;font-family:Arial,sans-serif}
-header{background:#142d27;color:white;padding:22px 16px;border-radius:0 0 22px 22px}
-header h2{margin:0 0 7px}
+body{margin:0;background:#f2f5f3;color:#1c2b24;font-family:Arial,sans-serif}
+header{background:#142d27;color:white;padding:22px 18px;border-radius:0 0 23px 23px}
+header h2{margin:0 0 6px}
 header p{margin:0;color:#c5d5cd;font-size:13px}
-nav{display:flex;gap:7px;padding:12px;overflow:auto}
-nav button{white-space:nowrap;background:#dce7e1;color:#18392d}
-button{border:0;border-radius:10px;padding:12px;background:#176b4c;color:white;font-weight:bold;cursor:pointer}
+nav{display:flex;gap:7px;padding:12px;overflow-x:auto;background:#fff;position:sticky;top:0;z-index:5}
+button{border:0;border-radius:10px;padding:12px 15px;background:#176b4c;color:white;font-weight:bold;cursor:pointer}
+nav button{white-space:nowrap;background:#e8efeb;color:#254334}
 nav button.active{background:#176b4c;color:white}
-main{padding:12px}
+main{padding:13px;max-width:850px;margin:auto}
 section{display:none}
 section.active{display:block}
-.card{background:white;border-radius:15px;padding:15px;margin-bottom:12px;box-shadow:0 2px 9px #0000000a}
+h3{margin:8px 0 15px}
+.card{background:white;border-radius:15px;padding:15px;margin-bottom:13px;box-shadow:0 2px 9px #00000008}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stat{background:white;padding:15px;border-radius:14px}
+.stat{background:white;padding:15px;border-radius:14px;min-width:0}
 .stat small{color:#718078}
-.stat strong{display:block;font-size:21px;margin-top:8px}
-input,select{width:100%;padding:12px;border:1px solid #d5ded8;border-radius:9px;margin:6px 0 12px;font-size:16px;background:white}
-label{font-size:14px;font-weight:bold}
-h3{margin-top:5px}
+.stat strong{display:block;font-size:20px;margin-top:8px;overflow-wrap:anywhere}
+.green{color:#16764e}
+.muted{color:#7b8981;font-size:12px}
+input,select{width:100%;padding:12px;border:1px solid #d5ded8;border-radius:9px;margin:6px 0 13px;font-size:16px;background:white;color:#1c2b24}
+label{font-size:13px;font-weight:bold}
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .item{border-bottom:1px solid #edf0ed;padding:12px 0}
+.item:last-child{border:0}
+.item-actions{display:flex;gap:6px;margin-top:8px}
+.item-actions button{padding:7px 10px;font-size:12px}
 .danger{background:#a93636}
-.green{color:#16764e}
-.muted{color:#78847d;font-size:13px}
-.total{font-size:24px;font-weight:bold;color:#176b4c}
+.secondary{background:#e8efeb;color:#254334}
+.total{font-size:23px;font-weight:bold;color:#176b4c}
+.full{width:100%}
+.empty{text-align:center;padding:20px;color:#85928b}
+hr{border:0;border-top:1px solid #edf0ed;margin:15px 0}
+footer{text-align:center;padding:20px;color:#8a958e;font-size:12px}
 </style>
 </head>
 <body>
 <header>
-<h2>متجر أبو خالد</h2>
-<p>نظام المبيعات والمخزون والمحاسبة</p>
+ <div class="row">
+  <div>
+   <h2>متجر أبو خالد</h2>
+   <p>نظام المبيعات والمخزون والمحاسبة</p>
+  </div>
+  <div style="font-size:28px">🏪</div>
+ </div>
 </header>
 
 <nav>
-<button class="active" onclick="show('home',this)">الرئيسية</button>
-<button onclick="show('sales',this)">المبيعات</button>
-<button onclick="show('products',this)">المخزون</button>
-<button onclick="show('expenses',this)">المصروفات</button>
-<button onclick="show('reports',this)">التقارير</button>
+ <button class="active" onclick="showPage('home',this)">الرئيسية</button>
+ <button onclick="showPage('sales',this)">المبيعات</button>
+ <button onclick="showPage('stock',this)">المخزون</button>
+ <button onclick="showPage('expenses',this)">المصروفات</button>
+ <button onclick="showPage('reports',this)">التقارير</button>
+ <button onclick="showPage('settings',this)">الإعدادات</button>
 </nav>
 
 <main>
 <section id="home" class="active">
-<h3>لوحة التحكم</h3>
-<div class="stats">
-<div class="stat"><small>إجمالي المبيعات</small><strong id="totalSales">0</strong></div>
-<div class="stat"><small>عدد الأصناف</small><strong id="productCount">0</strong></div>
-<div class="stat"><small>المصروفات</small><strong id="totalExpenses">0</strong></div>
-<div class="stat"><small>عدد الفواتير</small><strong id="saleCount">0</strong></div>
-</div>
-<div class="card">
-<h3>أهلاً بك في متجر أبو خالد</h3>
-<p class="muted">ابدأ بإضافة بضاعتك إلى المخزون، ثم سجّل المبيعات والمصروفات.</p>
-</div>
+ <h3>لوحة التحكم</h3>
+ <div class="stats">
+  <div class="stat"><small>مبيعات اليوم</small><strong id="todaySales">0</strong></div>
+  <div class="stat"><small>ربح البضاعة المباعة اليوم</small><strong id="todayProfit" class="green">0</strong></div>
+  <div class="stat"><small>عدد الأصناف</small><strong id="countProducts">0</strong></div>
+  <div class="stat"><small>قيمة المخزون بسعر الشراء</small><strong id="stockValue">0</strong></div>
+ </div>
+ <div class="card" style="margin-top:13px">
+  <h3>الوصول السريع</h3>
+  <button class="full" onclick="quick('sales')">＋ فاتورة مبيعات جديدة</button>
+  <button class="full secondary" style="margin-top:9px" onclick="quick('stock')">＋ إضافة بضاعة للمخزون</button>
+ </div>
+ <div class="card">
+  <div class="row"><b>آخر الفواتير</b><span class="muted">أحدث العمليات</span></div>
+  <div id="homeSales"></div>
+ </div>
 </section>
 
-<section id="products">
-<div class="card">
-<h3>إضافة صنف جديد</h3>
-<label>اسم الصنف</label>
-<input id="pname" placeholder="مثلاً: مفك كهرباء">
-<label>سعر البيع</label>
-<input id="pprice" type="number" min="0" placeholder="السعر">
-<label>الكمية الموجودة</label>
-<input id="pqty" type="number" min="0" placeholder="الكمية">
-<button onclick="addProduct()">إضافة الصنف</button>
-</div>
-<div class="card">
-<h3>الأصناف الموجودة</h3>
-<div id="productList"></div>
-</div>
+<section id="stock">
+ <div class="card">
+  <h3>إضافة صنف جديد</h3>
+  <input type="hidden" id="editId">
+  <label>اسم الصنف</label>
+  <input id="pname" placeholder="مثلاً: مفك كهرباء">
+  <label>سعر الشراء</label>
+  <input id="pcost" type="number" min="0" placeholder="سعر الشراء">
+  <label>سعر البيع</label>
+  <input id="pprice" type="number" min="0" placeholder="سعر البيع">
+  <label>الكمية</label>
+  <input id="pqty" type="number" min="0" placeholder="الكمية">
+  <button class="full" onclick="saveProduct()" id="saveProductBtn">حفظ الصنف</button>
+  <button class="full secondary" style="margin-top:7px" onclick="clearProductForm()">إلغاء التعديل</button>
+ </div>
+ <div class="card">
+  <h3>المخزون</h3>
+  <input id="stockSearch" placeholder="ابحث عن صنف..." oninput="renderStock()">
+  <div id="productList"></div>
+ </div>
 </section>
 
 <section id="sales">
-<div class="card">
-<h3>تسجيل فاتورة بيع</h3>
-<label>اختر الصنف</label>
-<select id="saleProduct"></select>
-<label>الكمية المباعة</label>
-<input id="saleQty" type="number" min="1" value="1">
-<button onclick="makeSale()">تسجيل البيع</button>
-<p class="muted">يتم خصم الكمية تلقائياً من المخزون.</p>
-</div>
-<div class="card">
-<h3>آخر المبيعات</h3>
-<div id="salesList"></div>
-</div>
+ <div class="card">
+  <h3>إنشاء فاتورة مبيعات</h3>
+  <label>اختر الصنف</label>
+  <select id="saleProduct"></select>
+  <label>الكمية</label>
+  <input id="saleQty" type="number" min="1" value="1">
+  <button class="full" onclick="addToCart()">إضافة إلى الفاتورة</button>
+ </div>
+ <div class="card">
+  <h3>محتويات الفاتورة</h3>
+  <div id="cartList"></div>
+  <hr>
+  <div class="row"><b>الإجمالي</b><strong class="total" id="cartTotal">0</strong></div>
+  <button class="full" style="margin-top:15px" onclick="checkout()">تأكيد البيع وحفظ الفاتورة</button>
+  <button class="full secondary" style="margin-top:8px" onclick="clearCart()">إفراغ الفاتورة</button>
+ </div>
+ <div class="card">
+  <h3>سجل المبيعات</h3>
+  <div id="salesList"></div>
+ </div>
 </section>
 
 <section id="expenses">
-<div class="card">
-<h3>تسجيل مصروف</h3>
-<label>اسم المصروف</label>
-<input id="expenseName" placeholder="مثلاً: أجرة نقل">
-<label>المبلغ</label>
-<input id="expenseAmount" type="number" min="0" placeholder="المبلغ">
-<button onclick="addExpense()">حفظ المصروف</button>
-</div>
-<div class="card">
-<h3>المصروفات المسجلة</h3>
-<div id="expenseList"></div>
-</div>
+ <div class="card">
+  <h3>تسجيل مصروف</h3>
+  <label>اسم المصروف</label>
+  <input id="expenseName" placeholder="مثلاً: أجرة نقل">
+  <label>المبلغ</label>
+  <input id="expenseAmount" type="number" min="0" placeholder="المبلغ">
+  <button class="full" onclick="addExpense()">حفظ المصروف</button>
+ </div>
+ <div class="card">
+  <h3>سجل المصروفات</h3>
+  <div id="expenseList"></div>
+ </div>
 </section>
 
 <section id="reports">
-<div class="card">
-<h3>ملخص الحسابات</h3>
-<p>إجمالي المبيعات</p><div class="total" id="reportSales">0</div>
-<p>إجمالي المصروفات</p><div class="total" id="reportExpenses">0</div>
-<hr>
-<p>صافي المبيعات بعد المصروفات</p><div class="total" id="net">0</div>
-<p class="muted">هذا صافي المبيعات بعد المصروفات، وليس ربحاً صافياً؛ لم نضف تكلفة شراء البضاعة بعد.</p>
-</div>
-<button class="danger" onclick="backup()">تنزيل نسخة احتياطية</button>
+ <h3>التقارير والحسابات</h3>
+ <div class="stats">
+  <div class="stat"><small>إجمالي المبيعات</small><strong id="allSales">0</strong></div>
+  <div class="stat"><small>تكلفة البضاعة المباعة</small><strong id="costSales">0</strong></div>
+  <div class="stat"><small>الربح الإجمالي</small><strong id="grossProfit">0</strong></div>
+  <div class="stat"><small>المصروفات</small><strong id="allExpenses">0</strong></div>
+ </div>
+ <div class="card" style="margin-top:12px">
+  <p>الربح بعد المصروفات</p>
+  <div class="total" id="netProfit">0</div>
+  <p class="muted">الحساب تقديري بناءً على أسعار الشراء المسجلة وقت البيع، ولا يشمل الديون أو الضرائب أو أي تكاليف غير مسجلة.</p>
+ </div>
+ <div class="card">
+  <h3>نسخة احتياطية</h3>
+  <p class="muted">نزّل نسخة من بياناتك واحتفظ فيها بمكان آمن.</p>
+  <button class="full" onclick="backup()">تنزيل نسخة احتياطية</button>
+  <label style="display:block;margin-top:15px">استعادة نسخة احتياطية</label>
+  <input type="file" id="restoreFile" accept=".json,application/json">
+  <button class="full secondary" onclick="restoreBackup()">استعادة البيانات</button>
+ </div>
+</section>
+
+<section id="settings">
+ <div class="card">
+  <h3>إعدادات المتجر</h3>
+  <label>اسم المتجر</label>
+  <input value="متجر أبو خالد" disabled>
+  <label>عملة الحساب</label>
+  <select id="currency" onchange="setCurrency(this.value)">
+   <option value="ل.س">الليرة السورية</option>
+   <option value="$">الدولار الأمريكي</option>
+  </select>
+  <p class="muted">اختيار العملة يغيّر طريقة عرض الأرقام فقط، ولا يحوّل الأسعار بين العملات.</p>
+ </div>
+ <div class="card">
+  <h3>حالة البيانات</h3>
+  <p>الأصناف: <b id="settingProducts">0</b></p>
+  <p>الفواتير: <b id="settingSales">0</b></p>
+  <p>المصروفات: <b id="settingExpenses">0</b></p>
+ </div>
 </section>
 </main>
+<footer>متجر أبو خالد · نظام إدارة المتجر</footer>
 
 <script>
-const load=(key)=>JSON.parse(localStorage.getItem(key)||"[]");
-const save=(key,data)=>localStorage.setItem(key,JSON.stringify(data));
-let products=load("ak_products"),sales=load("ak_sales"),expenses=load("ak_expenses");
+const read=(k)=>JSON.parse(localStorage.getItem("abu_"+k)||"[]");
+const write=(k,v)=>localStorage.setItem("abu_"+k,JSON.stringify(v));
+let products=read("products"),sales=read("sales"),expenses=read("expenses"),cart=[];
+let currency=localStorage.getItem("abu_currency")||"ل.س";
+document.getElementById("currency").value=currency;
 
-function money(n){return Number(n||0).toLocaleString("en-US")}
-function show(id,btn){
-document.querySelectorAll("main section").forEach(s=>s.classList.remove("active"));
-document.getElementById(id).classList.add("active");
-document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
-btn.classList.add("active");render();
+function money(n){return Number(n||0).toLocaleString("en-US")+" "+currency}
+function today(){return new Date().toLocaleDateString("en-CA")}
+function safe(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function showPage(id,btn){
+ document.querySelectorAll("main section").forEach(s=>s.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");render();
 }
-function addProduct(){
-let name=document.getElementById("pname").value.trim();
-let price=Number(document.getElementById("pprice").value);
-let qty=Number(document.getElementById("pqty").value);
-if(!name||price<=0||qty<0||document.getElementById("pprice").value===""||document.getElementById("pqty").value===""){alert("تأكد من إدخال الاسم والسعر والكمية");return}
-products.push({id:Date.now(),name,price,qty});
-save("ak_products",products);
-document.getElementById("pname").value="";
-document.getElementById("pprice").value="";
-document.getElementById("pqty").value="";
-render();alert("تمت إضافة الصنف");
+function quick(id){let b=[...document.querySelectorAll("nav button")].find(x=>x.getAttribute("onclick").includes("'"+id+"'"));showPage(id,b)}
+function persist(){
+ write("products",products);write("sales",sales);write("expenses",expenses);
 }
-function makeSale(){
-let id=Number(document.getElementById("saleProduct").value);
-let qty=Number(document.getElementById("saleQty").value);
-let p=products.find(x=>x.id===id);
-if(!p||qty<=0||!Number.isInteger(qty)){alert("اختر صنفاً وأدخل كمية صحيحة");return}
-if(qty>p.qty){alert("الكمية غير متوفرة بالمخزون");return}
-p.qty-=qty;
-sales.unshift({name:p.name,qty,price:p.price,total:p.price*qty,date:new Date().toLocaleString("ar")});
-save("ak_products",products);save("ak_sales",sales);
-document.getElementById("saleQty").value=1;
-render();alert("تم تسجيل الفاتورة بنجاح");
+function clearProductForm(){
+ ["editId","pname","pcost","pprice","pqty"].forEach(id=>document.getElementById(id).value="");
+ document.getElementById("saveProductBtn").textContent="حفظ الصنف";
+}
+function saveProduct(){
+ let id=document.getElementById("editId").value;
+ let name=document.getElementById("pname").value.trim();
+ let cost=Number(document.getElementById("pcost").value);
+ let price=Number(document.getElementById("pprice").value);
+ let qty=Number(document.getElementById("pqty").value);
+ if(!name||document.getElementById("pcost").value===""||document.getElementById("pprice").value===""||document.getElementById("pqty").value===""||cost<0||price<=0||qty<0||!Number.isInteger(qty)){
+  alert("تأكد من إدخال الاسم والأسعار والكمية بشكل صحيح");return;
+ }
+ if(id){
+  let p=products.find(x=>x.id===Number(id));
+  if(p){p.name=name;p.cost=cost;p.price=price;p.qty=qty}
+ }else{
+  products.push({id:Date.now(),name,cost,price,qty});
+ }
+ persist();clearProductForm();render();alert("تم حفظ الصنف");
+}
+function editProduct(id){
+ let p=products.find(x=>x.id===id);if(!p)return;
+ document.getElementById("editId").value=p.id;
+ document.getElementById("pname").value=p.name;
+ document.getElementById("pcost").value=p.cost;
+ document.getElementById("pprice").value=p.price;
+ document.getElementById("pqty").value=p.qty;
+ document.getElementById("saveProductBtn").textContent="حفظ التعديلات";
+ document.getElementById("pname").scrollIntoView({behavior:"smooth"});
+}
+function deleteProduct(id){
+ if(!confirm("هل تريد حذف هذا الصنف؟"))return;
+ products=products.filter(p=>p.id!==id);persist();render();
+}
+function renderStock(){
+ let q=(document.getElementById("stockSearch").value||"").trim().toLowerCase();
+ let list=products.filter(p=>p.name.toLowerCase().includes(q));
+ document.getElementById("productList").innerHTML=list.length?list.map(p=>`
+ <div class="item">
+  <div class="row"><b>${safe(p.name)}</b><b>${money(p.price)}</b></div>
+  <div class="muted">شراء: ${money(p.cost)} · الكمية: ${p.qty}</div>
+  <div class="item-actions">
+   <button onclick="editProduct(${p.id})">تعديل</button>
+   <button class="danger" onclick="deleteProduct(${p.id})">حذف</button>
+  </div>
+ </div>`).join(""):'<div class="empty">لا توجد أصناف</div>';
+}
+function addToCart(){
+ let id=Number(document.getElementById("saleProduct").value);
+ let qty=Number(document.getElementById("saleQty").value);
+ let p=products.find(x=>x.id===id);
+ if(!p||qty<1||!Number.isInteger(qty)){alert("اختر صنفاً وكمية صحيحة");return}
+ let already=cart.filter(x=>x.id===id).reduce((a,x)=>a+x.qty,0);
+ if(qty+already>p.qty){alert("الكمية المطلوبة أكبر من المخزون المتوفر");return}
+ let line=cart.find(x=>x.id===id);
+ if(line)line.qty+=qty;
+ else cart.push({id:p.id,name:p.name,qty,price:p.price,cost:p.cost});
+ document.getElementById("saleQty").value=1;renderCart();
+}
+function renderCart(){
+ document.getElementById("cartList").innerHTML=cart.length?cart.map((x,i)=>`
+ <div class="item">
+  <div class="row"><b>${safe(x.name)}</b><b>${money(x.price*x.qty)}</b></div>
+  <div class="muted">${x.qty} × ${money(x.price)}</div>
+  <div class="item-actions"><button class="danger" onclick="removeCart(${i})">إزالة</button></div>
+ </div>`).join(""):'<div class="empty">الفاتورة فارغة</div>';
+ document.getElementById("cartTotal").textContent=money(cart.reduce((a,x)=>a+x.price*x.qty,0));
+}
+function removeCart(i){cart.splice(i,1);renderCart()}
+function clearCart(){cart=[];renderCart()}
+function checkout(){
+ if(!cart.length){alert("أضف مواد للفاتورة أولاً");return}
+ for(let x of cart){let p=products.find(p=>p.id===x.id);if(!p||p.qty<x.qty){alert("المخزون تغير، راجع الكميات");return}}
+ let items=cart.map(x=>({...x}));
+ items.forEach(x=>{products.find(p=>p.id===x.id).qty-=x.qty});
+ let total=items.reduce((a,x)=>a+x.price*x.qty,0);
+ let cost=items.reduce((a,x)=>a+x.cost*x.qty,0);
+ sales.unshift({id:Date.now(),items,total,cost,date:new Date().toISOString(),day:today()});
+ cart=[];persist();render();alert("تم حفظ الفاتورة بنجاح");
 }
 function addExpense(){
-let name=document.getElementById("expenseName").value.trim();
-let amount=Number(document.getElementById("expenseAmount").value);
-if(!name||amount<=0){alert("أدخل اسم المصروف والمبلغ");return}
-expenses.unshift({name,amount,date:new Date().toLocaleString("ar")});
-save("ak_expenses",expenses);
-document.getElementById("expenseName").value="";
-document.getElementById("expenseAmount").value="";
-render();alert("تم حفظ المصروف");
+ let name=document.getElementById("expenseName").value.trim();
+ let amount=Number(document.getElementById("expenseAmount").value);
+ if(!name||amount<=0){alert("أدخل اسم المصروف والمبلغ");return}
+ expenses.unshift({name,amount,date:new Date().toISOString(),day:today()});
+ persist();document.getElementById("expenseName").value="";document.getElementById("expenseAmount").value="";
+ render();alert("تم تسجيل المصروف");
 }
+function setCurrency(v){currency=v;localStorage.setItem("abu_currency",v);render()}
 function render(){
-let ts=sales.reduce((a,x)=>a+x.total,0);
-let te=expenses.reduce((a,x)=>a+x.amount,0);
-document.getElementById("totalSales").textContent=money(ts);
-document.getElementById("productCount").textContent=products.length;
-document.getElementById("totalExpenses").textContent=money(te);
-document.getElementById("saleCount").textContent=sales.length;
-document.getElementById("reportSales").textContent=money(ts);
-document.getElementById("reportExpenses").textContent=money(te);
-document.getElementById("net").textContent=money(ts-te);
-document.getElementById("productList").innerHTML=products.length?products.map(p=>`<div class="item"><div class="row"><b>${safe(p.name)}</b><b>${money(p.price)}</b></div><div class="muted">الكمية: ${p.qty}</div></div>`).join(""):"لا توجد أصناف بعد";
-document.getElementById("saleProduct").innerHTML=products.filter(p=>p.qty>0).map(p=>`<option value="${p.id}">${safe(p.name)} - ${money(p.price)} (متوفر ${p.qty})</option>`).join("");
-document.getElementById("salesList").innerHTML=sales.slice(0,30).map(s=>`<div class="item"><b>${safe(s.name)}</b><div class="muted">${s.qty} × ${money(s.price)} = ${money(s.total)} ل.س</div><small>${safe(s.date)}</small></div>`).join("")||"لا توجد مبيعات بعد";
-document.getElementById("expenseList").innerHTML=expenses.slice(0,30).map(e=>`<div class="item"><b>${safe(e.name)}</b><div>${money(e.amount)}</div><small class="muted">${safe(e.date)}</small></div>`).join("")||"لا توجد مصروفات";
+ let sum=sales.reduce((a,x)=>a+x.total,0);
+ let cost=sales.reduce((a,x)=>a+x.cost,0);
+ let exp=expenses.reduce((a,x)=>a+x.amount,0);
+ let daySales=sales.filter(x=>x.day===today());
+ let dayExpenses=expenses.filter(x=>x.day===today()).reduce((a,x)=>a+x.amount,0);
+ let dayTotal=daySales.reduce((a,x)=>a+x.total,0);
+ let dayCost=daySales.reduce((a,x)=>a+x.cost,0);
+ document.getElementById("todaySales").textContent=money(dayTotal);
+ document.getElementById("todayProfit").textContent=money(dayTotal-dayCost-dayExpenses);
+ document.getElementById("countProducts").textContent=products.length;
+ document.getElementById("stockValue").textContent=money(products.reduce((a,p)=>a+p.cost*p.qty,0));
+ document.getElementById("allSales").textContent=money(sum);
+ document.getElementById("costSales").textContent=money(cost);
+ document.getElementById("grossProfit").textContent=money(sum-cost);
+ document.getElementById("allExpenses").textContent=money(exp);
+ document.getElementById("netProfit").textContent=money(sum-cost-exp);
+ document.getElementById("settingProducts").textContent=products.length;
+ document.getElementById("settingSales").textContent=sales.length;
+ document.getElementById("settingExpenses").textContent=expenses.length;
+ renderStock();
+ document.getElementById("saleProduct").innerHTML=products.filter(p=>p.qty>0).map(p=>`<option value="${p.id}">${safe(p.name)} · متوفر ${p.qty} · ${money(p.price)}</option>`).join("")||'<option value="">لا يوجد مخزون</option>';
+ renderCart();
+ let history=sales.slice(0,30).map(s=>`<div class="item"><div class="row"><b>فاتورة #${s.id.toString().slice(-5)}</b><b>${money(s.total)}</b></div><small class="muted">${new Date(s.date).toLocaleString("ar")}</small><div class="muted">${s.items.map(x=>safe(x.name)+" × "+x.qty).join("، ")}</div></div>`).join("")||'<div class="empty">لا توجد مبيعات بعد</div>';
+ document.getElementById("salesList").innerHTML=history;
+ document.getElementById("homeSales").innerHTML=sales.slice(0,4).map(s=>`<div class="item row"><span>فاتورة #${s.id.toString().slice(-5)}</span><b>${money(s.total)}</b></div>`).join("")||'<div class="empty">لا توجد فواتير بعد</div>';
+ document.getElementById("expenseList").innerHTML=expenses.map(e=>`<div class="item row"><span>${safe(e.name)}<br><small class="muted">${new Date(e.date).toLocaleDateString("ar")}</small></span><b>${money(e.amount)}</b></div>`).join("")||'<div class="empty">لا توجد مصروفات</div>';
 }
-function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function backup(){
-let data={products,sales,expenses};
-let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
-let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="abu-khaled-backup.json";a.click();URL.revokeObjectURL(a.href);
+ let data={products,sales,expenses,currency,backupDate:new Date().toISOString()};
+ let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+ let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="abu-khaled-backup.json";a.click();URL.revokeObjectURL(a.href);
+}
+function restoreBackup(){
+ let file=document.getElementById("restoreFile").files[0];
+ if(!file){alert("اختر ملف النسخة الاحتياطية");return}
+ if(!confirm("سيتم استبدال البيانات الحالية بالنسخة المختارة. هل أنت متأكد؟"))return;
+ let reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   let d=JSON.parse(reader.result);
+   if(!Array.isArray(d.products)||!Array.isArray(d.sales)||!Array.isArray(d.expenses))throw Error();
+   products=d.products;sales=d.sales;expenses=d.expenses;
+   if(d.currency){currency=d.currency;localStorage.setItem("abu_currency",currency);document.getElementById("currency").value=currency}
+   persist();render();alert("تمت استعادة النسخة الاحتياطية");
+  }catch(e){alert("الملف غير صالح أو ليس نسخة من متجر أبو خالد")}
+ };
+ reader.readAsText(file);
 }
 render();
 </script>
